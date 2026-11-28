@@ -45,7 +45,7 @@
       "id": "audit-step-minimal",
       "title": "Step 2 — Audit a page with missing metadata (example.com)",
       "paragraphs": [
-        "Next we pointed the SEO Analyzer at https://example.com. The page is a single heading and a paragraph — deliberately minimal — so the report isolates what happens when standard signals are absent. The analyzer returned 52 out of 100, grade D, \"Needs Improvement\".",
+        "Next we pointed the SEO Analyzer at https://example.com. The page is a single paragraph — deliberately minimal — so the report isolates what happens when standard signals are absent. The analyzer returned 52 out of 100, grade D, \"Needs Improvement\".",
         "Two findings were classified as errors: the page has no meta description and no H1 heading. Both matter for different reasons. A missing H1 removes the strongest on-page statement of the page's topic. A missing meta description hands control of the search snippet to Google, which will assemble one from arbitrary page text — usually a weaker pitch than the one you would write yourself.",
         "Seven warnings completed the picture: the title \"Example Domain\" is only 14 characters (well under the recommended 30–65), there is no canonical URL, and all five Open Graph properties (og:title, og:description, og:image, og:url, og:type) are absent, so the page renders as a bare link when shared on social platforms. Notice what the report also shows: four checks still passed, including HTTP 200 and HTTPS. An audit is not only a list of failures — knowing which foundations are solid keeps you from fixing things that are not broken."
       ],
