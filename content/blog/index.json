@@ -1,5 +1,29 @@
 [
   {
+    "slug": "technical-seo-audit-walkthrough",
+    "category": "Technical SEO",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "featuredImage": "/blog/technical-seo-audit-walkthrough/featured.webp",
+    "toolUrl": "/tools/seo-analyzer"
+  },
+  {
+    "slug": "seo-improvements-before-after",
+    "category": "On-Page SEO",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "featuredImage": "/blog/seo-improvements-before-after/featured.webp",
+    "toolUrl": "/tools/serp-snippet-preview"
+  },
+  {
+    "slug": "indexing-troubleshooting-study",
+    "category": "Technical SEO",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-11-28",
+    "featuredImage": "/blog/indexing-troubleshooting-study/featured.webp",
+    "toolUrl": "/tools/robots-txt-generator"
+  },
+  {
     "slug": "content-analysis-seo-guide",
     "category": "Content SEO",
     "publishedAt": "2026-10-07",

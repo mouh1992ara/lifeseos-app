@@ -1,0 +1,114 @@
+{
+  "slug": "indexing-troubleshooting-study",
+  "title": "Robots.txt, sitemaps XML et indexation : une étude pratique de dépannage",
+  "description": "L'exploration n'est pas l'indexation. Une étude de dépannage concrète basée sur la configuration en production de lifeseos.com : vraies règles robots.txt, données de sitemap, décisions 301/410 et commandes curl pour tout vérifier.",
+  "category": "SEO technique",
+  "author": "LifeSeos",
+  "publishedAt": "2026-11-28",
+  "updatedAt": "2026-11-28",
+  "readTime": "13 min de lecture",
+  "featuredImage": "/blog/indexing-troubleshooting-study/featured.webp",
+  "imageAlt": "Générateur de robots.txt : règles de crawler à gauche et robots.txt généré à droite",
+  "toolName": "Générateur de robots.txt",
+  "toolUrl": "/tools/robots-txt-generator",
+  "sections": [
+    {
+      "id": "idx-crawl-vs-index",
+      "title": "La distinction qui résout la plupart des mystères d'indexation",
+      "paragraphs": [
+        "Trois choses différentes se produisent entre la publication d'une page et son apparition dans les résultats de recherche, et les confondre est la cause première de la plupart des problèmes d'indexation. L'exploration (crawling), c'est un robot qui récupère l'URL. L'indexation, c'est le moteur de recherche qui stocke et analyse le contenu récupéré. La diffusion, c'est la page indexée qui apparaît réellement pour une requête. Une page peut être explorable mais non indexable, indexée mais jamais diffusée — et chaque échec a un correctif différent.",
+        "Les trois instruments correspondent aux trois étapes. robots.txt contrôle l'exploration : il demande aux robots de ne pas récupérer les chemins correspondants. La directive noindex (balise meta robots ou en-tête HTTP X-Robots-Tag) contrôle l'indexation : la page peut être explorée, mais ne doit pas être stockée. Le sitemap XML facilite la découverte : il indique aux robots quelles URL existent et comptent, sans forcer l'indexation d'aucune d'elles.",
+        "Le piège classique en découle directement : si vous bloquez une page dans robots.txt pour la garder hors des résultats, Google ne pourra jamais l'explorer — et donc jamais voir une balise noindex sur cette page. L'URL peut quand même apparaître dans les résultats sous forme de lien nu, indexée uniquement à partir de références externes. Pour retirer une page de façon fiable, laissez-la être explorée et marquez-la noindex, ou renvoyez un véritable code 404/410."
+      ],
+      "tip": "Règle empirique : robots.txt dit « ne pas récupérer ». noindex dit « ne pas stocker ». Un sitemap dit « ces URL existent ». Aucun des trois ne fait le travail des autres."
+    },
+    {
+      "id": "idx-robots-anatomy",
+      "title": "Lire un vrai robots.txt",
+      "paragraphs": [
+        "Voici un extrait condensé du robots.txt en production servi sur lifeseos.com/robots.txt au moment de la rédaction de cet article. La structure est un ensemble de groupes de règles : chaque groupe commence par une ou plusieurs lignes User-agent, suivies de règles Allow/Disallow qui s'appliquent à ces agents, et le fichier se termine par une référence Sitemap.",
+        "Deux détails méritent d'être copiés. D'abord, les règles ciblent les préfixes de chemins pour chaque version linguistique des zones privées (/admin, /ar/admin, /fr/admin, /zh/admin) — un site localisé doit répéter ses exclusions par langue, sinon les URL traduites restent explorables. Ensuite, les routes d'API sont interdites : les endpoints des outils consomment du budget d'exploration et n'ont de toute façon pas vocation à apparaître dans les résultats.",
+        "Vous pouvez assembler un tel fichier visuellement avec le Générateur de robots.txt — crawler, chemins autorisés, chemins interdits et référence de sitemap — puis copier la sortie telle quelle. Un avertissement que l'outil répète à juste titre : robots.txt est un fichier public et une demande, pas un contrôle d'accès. Ne comptez jamais sur lui pour protéger du contenu confidentiel ; utilisez l'authentification pour cela."
+      ],
+      "code": [
+        {
+          "label": "curl -s https://www.lifeseos.com/robots.txt (extrait)",
+          "content": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin/\nDisallow: /dashboard\nDisallow: /auth\nDisallow: /api\nDisallow: /ar/admin\nDisallow: /fr/admin\nDisallow: /zh/admin\n# ... same pattern for every private section per locale\n\nSitemap: https://www.lifeseos.com/sitemap.xml"
+        }
+      ],
+      "images": [
+        {
+          "src": "/blog/indexing-troubleshooting-study/robots-generator.webp",
+          "alt": "Générateur de robots.txt : user-agent *, allow /, disallow /admin/, /search et /cart, sitemap https://demo.example/sitemap.xml, avec la sortie générée"
+        }
+      ]
+    },
+    {
+      "id": "idx-status-codes",
+      "title": "Cas réel : retirer des URL avec 301 ou 410",
+      "paragraphs": [
+        "Ce site a migré d'une structure plus ancienne plus tôt cette année, laissant des dizaines d'URL héritées encore référencées par d'autres sites et par l'index de Google. La migration a imposé une décision pour chaque ancienne URL, et la règle de décision est la partie utile : si une page équivalente existe, redirigez en permanence ; si l'ancien outil n'existe plus et que rien d'équivalent ne l'a remplacé, répondez 410 Gone et passez à autre chose.",
+        "Deux exemples en production que vous pouvez vérifier immédiatement. L'ancien slug de blog /blog/http-status-codes-seo possède un guide équivalent, donc il répond 308 Permanent Redirect vers l'URL actuelle — la valeur des liens et les clics suivent la redirection. L'outil de ping retiré sur /fr/online-ping-website-tool n'a pas d'équivalent, donc il répond 410 Gone avec un en-tête X-Robots-Tag: noindex. Le 410 indique aux robots que la suppression est délibérée et permanente, ce qui fait sortir l'URL de l'index plus vite qu'un 404 qui pourrait être une erreur temporaire.",
+        "Ce que nous avons délibérément évité : rediriger les outils retirés vers la page d'accueil ou vers un outil vaguement apparenté. Une redirection qui ne préserve pas l'intention du visiteur est traitée par Google comme un soft 404 — elle n'apporte aucune valeur, gaspille la redirection et finit de toute façon exclue de l'index."
+      ],
+      "code": [
+        {
+          "label": "Redirection permanente lorsqu'un équivalent existe",
+          "content": "$ curl -sS -o /dev/null -w \"%{http_code} -> %{redirect_url}\\n\" \\\n    https://www.lifeseos.com/blog/http-status-codes-seo\n308 -> https://www.lifeseos.com/blog/http-status-codes-seo-guide"
+        },
+        {
+          "label": "Gone, marqué noindex, lorsque rien d'équivalent n'existe",
+          "content": "$ curl -sSI https://www.lifeseos.com/fr/online-ping-website-tool\nHTTP/2 410\ncontent-type: text/html; charset=utf-8\nx-robots-tag: noindex"
+        }
+      ],
+      "links": [
+        { "label": "Tester une URL avec le vérificateur de statut HTTP", "href": "/tools/http-status-checker" }
+      ]
+    },
+    {
+      "id": "idx-sitemap",
+      "title": "Ce que contient réellement un sitemap qui fonctionne",
+      "paragraphs": [
+        "Le sitemap sur lifeseos.com/sitemap.xml liste 152 URL au moment de la rédaction : chaque page publique dans chacune des quatre langues, avec les alternates hreflang déclarés en ligne, de sorte qu'un robot lisant une entrée découvre d'un coup les versions anglaise, arabe, française et chinoise. Les guides du blog sont marqués d'une fréquence de changement mensuelle ; les outils très consultés, hebdomadaire.",
+        "Un sitemap est une aide à la découverte, pas un ordre d'indexation. Google traite les dates lastmod et les priorités comme de faibles indices, et indexera volontiers des URL absentes du sitemap s'il trouve des liens vers elles. Les modes d'échec qui comptent en pratique sont mécaniques : le sitemap renvoie un statut autre que 200, il liste des URL qui redirigent ou renvoient 404 (ce qui apprend aux robots à s'en méfier), ou il n'est pas référencé dans robots.txt et personne ne le découvre.",
+        "Vous pouvez générer un sitemap conforme aux standards avec le Générateur de sitemap XML, puis vérifier le fichier déployé avec deux commandes : récupérez l'URL du sitemap et confirmez un statut 200, puis récupérez une URL listée dedans pour confirmer que les URL énumérées sont réellement en ligne."
+      ],
+      "code": [
+        {
+          "label": "Entrée de sitemap avec alternates linguistiques (extrait)",
+          "content": "<url>\n  <loc>https://www.lifeseos.com/</loc>\n  <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"https://www.lifeseos.com/\"/>\n  <xhtml:link rel=\"alternate\" hreflang=\"ar\" href=\"https://www.lifeseos.com/ar\"/>\n  <xhtml:link rel=\"alternate\" hreflang=\"fr\" href=\"https://www.lifeseos.com/fr\"/>\n  <xhtml:link rel=\"alternate\" hreflang=\"zh-Hans\" href=\"https://www.lifeseos.com/zh\"/>\n  <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=\"https://www.lifeseos.com/\"/>\n</url>"
+        }
+      ],
+      "links": [
+        { "label": "Créer un sitemap avec le Générateur de sitemap XML", "href": "/tools/xml-sitemap-generator" }
+      ]
+    },
+    {
+      "id": "idx-troubleshooting-matrix",
+      "title": "Symptôme → vérification → correctif",
+      "paragraphs": [
+        "La plupart des plaintes d'indexation se ramènent à une poignée de situations vérifiables. Suivez le symptôme dans cette liste et testez chaque hypothèse avec curl avant de changer quoi que ce soit — la vérification prend quelques secondes et évite l'erreur classique qui consiste à réparer la mauvaise couche."
+      ],
+      "bullets": [
+        "« Page pas indexée du tout » → confirmez qu'elle renvoie 200 et n'est pas bloquée dans robots.txt, puis cherchez une balise noindex ou un en-tête X-Robots-Tag.",
+        "« Indexée comme une URL nue sans description » → la page est probablement bloquée par robots.txt, donc Google ne peut pas en explorer le contenu ; débloquez-la et ajoutez plutôt une vraie méta-description.",
+        "« Ancienne URL encore présente après une refonte » → vérifiez son code de statut : redirection (301/308) si un équivalent existe, 410 avec noindex si le contenu est délibérément retiré.",
+        "« Deux versions de la page se concurrencent » → choisissez un hôte et une URL canoniques, redirigez les doublons en permanence et ajoutez un lien canonique auto-référencé.",
+        "« Sitemap ignoré » → vérifiez que le sitemap lui-même renvoie 200, qu'il est référencé dans robots.txt et qu'il ne liste que des URL actives et canoniques.",
+        "« Nouvelle page invisible pendant des semaines » → vérifiez qu'elle est liée depuis au moins une page indexée ; les sitemaps aident la découverte mais ce sont les liens internes qui la conduisent."
+      ]
+    },
+    {
+      "id": "idx-conclusion",
+      "title": "Conclusions et lectures complémentaires",
+      "paragraphs": [
+        "Exploration, indexation et diffusion sont des étapes distinctes avec des contrôles distincts. Réservez robots.txt à la gestion de l'exploration, retirez les URL avec des codes de statut honnêtes plutôt qu'avec des redirections trompeuses, et traitez le sitemap comme une aide à la découverte dont toutes les URL doivent être actives. Chaque affirmation de cet article a été vérifiée contre la configuration en production de ce site le 28 novembre 2026, et chaque commande montrée peut être réexécutée telle quelle.",
+        "Sources primaires : la spécification du Robots Exclusion Protocol (RFC 9309), la documentation Google sur robots.txt (developers.google.com/search/docs/crawling-indexing/robots/intro), le guide Google sur la suppression et noindex (developers.google.com/search/docs/crawling-indexing/block-indexing) et le protocole sitemaps.org. Pour le contexte plus large d'une revue technique complète, consultez notre guide complet d'audit SEO et le guide des codes de statut HTTP."
+      ],
+      "links": [
+        { "label": "Générer votre robots.txt", "href": "/tools/robots-txt-generator" },
+        { "label": "Lire le guide des codes de statut HTTP", "href": "/blog/http-status-codes-seo-guide" }
+      ]
+    }
+  ]
+}

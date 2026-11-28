@@ -129,6 +129,51 @@ export default function ArticleView({
                   </ul>
                 ) : null}
 
+                {section.images?.length ? (
+                  <div className="mt-6 space-y-6">
+                    {section.images.map((image, i) => (
+                      <figure
+                        key={i}
+                        className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02]"
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          className="w-full object-cover"
+                          loading="lazy"
+                        />
+                        <figcaption className="border-t border-white/5 px-4 py-3 text-xs leading-5 text-slate-500">
+                          {image.alt}
+                        </figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                ) : null}
+
+                {section.code?.length ? (
+                  <div className="mt-6 space-y-4">
+                    {section.code.map((block, i) => (
+                      <div
+                        key={i}
+                        className="overflow-hidden rounded-2xl border border-white/10"
+                      >
+                        {block.label ? (
+                          <p className="border-b border-white/10 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-widest text-slate-400">
+                            {block.label}
+                          </p>
+                        ) : null}
+                        <pre
+                          dir="ltr"
+                          className="overflow-x-auto bg-slate-950/80 p-4 text-left text-sm leading-6 text-emerald-100/90"
+                        >
+                          <code>{block.content}</code>
+                        </pre>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+
                 {section.tip ? (
                   <aside className="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.06] p-5">
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">
