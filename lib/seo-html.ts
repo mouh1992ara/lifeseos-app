@@ -56,6 +56,29 @@ export function decodeEntities(input: string) {
 
 const clean = (value: string | undefined | null) => decodeEntities((value ?? "").replace(/\s+/g, " ")).trim();
 
+/**
+ * `node.text` concatenates descendant text nodes without any separator, so
+ * `<span>and</span><span>improve</span>` reads as "andimprove". For heading
+ * text shown to users we walk the subtree and treat every element boundary
+ * as whitespace, which matches how the words are actually rendered.
+ */
+function readableText(node: { childNodes?: { nodeType: number; rawText?: string; text: string; childNodes?: unknown[] }[] }): string {
+  let out = "";
+  const walk = (n: { childNodes?: { nodeType: number; rawText?: string; text: string; childNodes?: unknown[] }[] }) => {
+    for (const child of n.childNodes ?? []) {
+      if (child.nodeType === 3) {
+        out += child.rawText ?? child.text ?? "";
+      } else {
+        out += " ";
+        walk(child as never);
+        out += " ";
+      }
+    }
+  };
+  walk(node);
+  return out;
+}
+
 export type OgData = {
   title: string;
   description: string;
@@ -147,7 +170,7 @@ export function extractSeo(html: string, finalUrl: string): SeoExtract {
 
   const h1 = root
     .querySelectorAll("h1")
-    .map((node) => clean(node.text))
+    .map((node) => clean(readableText(node)))
     .filter(Boolean);
   const h2Count = root.querySelectorAll("h2").length;
 
@@ -194,7 +217,7 @@ export function extractSeo(html: string, finalUrl: string): SeoExtract {
   const headingNodes = root.querySelectorAll("h1, h2, h3, h4, h5, h6");
   const headingItems: HeadingItem[] = headingNodes.slice(0, 200).map((node) => ({
     level: Number(node.tagName.replace(/[^1-6]/g, "")) || 1,
-    text: clean(node.text),
+    text: clean(readableText(node)),
   }));
   const counts = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 } as HeadingAnalysis["counts"];
   for (const item of headingItems) counts[item.level as 1] += 1;

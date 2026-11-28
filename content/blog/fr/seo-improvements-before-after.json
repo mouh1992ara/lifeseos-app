@@ -1,0 +1,92 @@
+{
+  "slug": "seo-improvements-before-after",
+  "title": "Améliorations SEO pratiques, mesurées avant et après",
+  "description": "Un exercice contrôlé avant/après : nous prenons un extrait et un texte de page faibles, nous les améliorons pas à pas et nous mesurons le changement avec des outils gratuits. Aucun classement inventé.",
+  "category": "SEO on-page",
+  "author": "LifeSeos",
+  "publishedAt": "2026-11-28",
+  "updatedAt": "2026-11-28",
+  "readTime": "10 min de lecture",
+  "featuredImage": "/blog/seo-improvements-before-after/featured.webp",
+  "imageAlt": "Aperçu d'extrait SERP montrant un titre amélioré de 50 caractères et une description de 133 caractères, tous deux jugés Good",
+  "toolName": "Aperçu de l’extrait SERP",
+  "toolUrl": "/tools/serp-snippet-preview",
+  "sections": [
+    {
+      "id": "ba-method",
+      "title": "Un exercice contrôlé — voici exactement ce que nous avons fait",
+      "paragraphs": [
+        "Cet article documente un petit exercice d'amélioration contrôlé. La « page » que nous optimisons est un texte de démonstration écrit pour l'occasion — le texte d'accueil d'une boulangerie imaginaire — et nous le déclarons ouvertement plutôt que de le présenter comme une étude de cas client. Tout ce qui suit est reproductible : vous pouvez coller le même brouillon dans les mêmes outils et regarder les mêmes chiffres changer.",
+        "Pourquoi un exemple synthétique plutôt qu'un vrai site web ? Parce qu'un avant/après honnête exige une base stable. Les vrais sites changent, les classements mettent des semaines à réagir et des facteurs extérieurs contaminent le résultat. Un texte figé permet d'isoler une variable à la fois et de mesurer ce qui a réellement changé : les champs de l'extrait et le focus thématique du contenu. Ce que nous ne prétendons délibérément nulle part dans cet article : que ces modifications améliorent le classement. Personne ne peut mesurer cela sans un site en ligne et des mois de données Search Console, et nous ne l'inventerons pas."
+      ]
+    },
+    {
+      "id": "ba-baseline",
+      "title": "La base de départ : un brouillon faible mais très courant",
+      "paragraphs": [
+        "Notre point de départ combine trois faiblesses que les vrais audits rencontrent constamment. La balise title est « Home » — quatre caractères qui ne disent rien. La méta-description est « Welcome to our website. We offer many services. » — 47 caractères de remplissage. Et le corps de texte parle de qualité, d'expérience et de passion sans jamais nommer un produit, un lieu ou un public.",
+        "L'Aperçu de l'extrait SERP note immédiatement les deux champs : titre 4/60, « Too short » ; description 47/160, « Too short ». L'aperçu rendu montre ce qu'un internaute verrait réellement — un « Home » bleu dépourvu de sens au-dessus d'une phrase qui ne donne à personne une raison de cliquer.",
+        "Le Vérificateur de densité de mots-clés rend le second problème mesurable. Sur le brouillon de 62 mots, les mots les plus fréquents sont « our » (8,06 %), « we » (8,06 %) et « and » (4,84 %). Le texte ne se fixe sur aucun sujet : aucun terme ne permet à un moteur de recherche de répondre à la question élémentaire « de quoi parle cette page ? ». Remarque importante pour la reproductibilité : le texte de démonstration est en anglais parce que les mesures ont été prises sur celui-ci ; collez le même texte si vous voulez reproduire les mêmes chiffres."
+      ],
+      "images": [
+        {
+          "src": "/blog/seo-improvements-before-after/snippet-before-full.webp",
+          "alt": "Extrait SERP avant : titre Home noté 4 sur 60 Too short, description notée 47 sur 160 Too short"
+        },
+        {
+          "src": "/blog/seo-improvements-before-after/density-before.webp",
+          "alt": "Densité de mots-clés du brouillon avant édition : 62 mots, les termes dominants sont our, we, and, for — aucun mot-clé thématique"
+        }
+      ],
+      "tip": "Quand vos mots les plus fréquents sont des pronoms et du remplissage (« we », « our », « quality »), la page n'a aucun signal thématique. C'est un problème de contenu, pas une occasion de bourrage de mots-clés."
+    },
+    {
+      "id": "ba-rewrite",
+      "title": "La réécriture : nommer la chose, le lieu et l'offre",
+      "paragraphs": [
+        "La réécriture applique trois règles. D'abord, le titre nomme la marque, l'offre principale et le lieu — « Mira's Bakery — Fresh Sourdough & Pastries in Lyon ». Ensuite, la description répond aux questions que l'internaute se pose réellement : ce qui est vendu, où, et quelle est l'étape suivante. Enfin, le corps de texte remplace les affirmations génériques par des détails concrets et vérifiables : ce qui est cuit, quand la boutique ouvre, comment commander.",
+        "Il n'y a là aucune magie de recherche de mots-clés. C'est simplement une écriture qui suppose que le lecteur ne voit pas le reste du site. Un titre qui fonctionne comme une réponse autonome à « qu'est-ce que c'est et où ? » tombera presque toujours naturellement dans les limites de longueur recommandées."
+      ]
+    },
+    {
+      "id": "ba-after",
+      "title": "Après : les mêmes outils, mesurés à nouveau",
+      "paragraphs": [
+        "En relançant l'Aperçu de l'extrait SERP sur les nouveaux champs : titre 50/60 et description 133/160, tous deux jugés « Good ». L'aperçu ressemble maintenant à un résultat sur lequel une personne affamée à Lyon cliquerait — marque, offre, lieu et appel à l'action concret, tous visibles sans troncature sur ordinateur.",
+        "Le Vérificateur de densité de mots-clés raconte la même histoire pour le corps de texte. La réécriture de 87 mots est dominée par des termes thématiques — « bakery », « sourdough », « bread » et « bake » à 2,30 % chacun — les mots de remplissage étant relégués en bas du tableau. Le texte n'est pas devenu plus long pour la forme ; il est devenu plus précis, et le tableau de densité est la façon dont cette précision apparaît dans une mesure.",
+        "Une mise en garde sur les chiffres de densité : 2,30 % n'est pas une cible à atteindre et il n'existe aucun pourcentage idéal. Nous utilisons le tableau uniquement pour confirmer que le sujet est détectable et qu'aucun terme n'est répété mécaniquement. Si un mot-clé apparaît dix fois dans cent mots, le problème est l'écriture, pas le ratio."
+      ],
+      "images": [
+        {
+          "src": "/blog/seo-improvements-before-after/snippet-after-full.webp",
+          "alt": "Extrait SERP après : titre 50 sur 60 Good, description 133 sur 160 Good, l'aperçu montre Mira's Bakery avec un extrait descriptif complet"
+        },
+        {
+          "src": "/blog/seo-improvements-before-after/density-after.webp",
+          "alt": "Densité de mots-clés après réécriture : 87 mots, les termes dominants incluent bakery, sourdough, bread et bake"
+        }
+      ]
+    },
+    {
+      "id": "ba-honest-limits",
+      "title": "Ce que cet exercice ne prouve pas",
+      "paragraphs": [
+        "Ces mesures montrent que les champs de l'extrait entrent dans des fourchettes raisonnables et que le texte possède désormais un sujet détectable. Elles ne disent rien sur le classement, le taux de clics ou les conversions. Les aperçus d'extraits sont des approximations — Google réécrit titres et descriptions lorsqu'il juge une autre partie de la page plus pertinente pour la requête — et l'outil l'indique sur sa propre page.",
+        "L'affirmation honnête est plus étroite et plus utile : la page est passée d'un échec sur des critères basiques et vérifiables à leur réussite, et chaque étape peut être vérifiée en relançant les mêmes outils gratuits. Sur un site en production, la mesure suivante viendrait de la Search Console — impressions et taux de clics sur la page réécrite, des semaines plus tard, et non d'un éditeur ou d'un aperçu."
+      ]
+    },
+    {
+      "id": "ba-checklist",
+      "title": "Réutilisez ce flux de travail sur vos propres pages",
+      "paragraphs": [
+        "Choisissez une page qui compte. Collez son titre et sa description actuels dans l'Aperçu de l'extrait SERP et notez les compteurs. Collez le corps de texte visible dans le Vérificateur de densité de mots-clés et posez la question qui dérange : mes cinq mots les plus fréquents nomment-ils mon sujet ? Réécrivez pour la précision — marque, offre, lieu, action — puis mesurez à nouveau. Terminez en générant des balises conformes aux standards avec le Générateur de balises meta, afin que le nouvel extrait soit livré dans un HTML valide.",
+        "De petites améliorations vérifiées sur de vraies pages valent mieux que de grandes améliorations imaginaires. C'est toute la méthode."
+      ],
+      "links": [
+        { "label": "Prévisualiser votre extrait", "href": "/tools/serp-snippet-preview" },
+        { "label": "Vérifier la densité de mots-clés", "href": "/tools/keyword-density-checker" },
+        { "label": "Générer des balises meta", "href": "/tools/meta-tag-generator" }
+      ]
+    }
+  ]
+}

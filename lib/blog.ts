@@ -10,6 +10,7 @@ export type ArticleSection = {
   tip?: string;
   links?: { label: string; href: string }[];
   images?: { src: string; alt: string }[];
+  code?: { label?: string; content: string }[];
 };
 
 export type BlogArticle = {
@@ -30,6 +31,9 @@ export type BlogArticle = {
 
 /** Stable reading order, independent of the active locale. */
 export const ARTICLE_SLUGS = [
+  "technical-seo-audit-walkthrough",
+  "seo-improvements-before-after",
+  "indexing-troubleshooting-study",
   "complete-seo-audit-guide",
   "seo-meta-tags-guide",
   "page-speed-seo-guide",
@@ -49,6 +53,12 @@ type Loader = () => Promise<BlogArticle>;
 
 const loaders: Record<Locale, Record<ArticleSlug, Loader>> = {
   en: {
+    "technical-seo-audit-walkthrough": () =>
+      import("@/content/blog/en/technical-seo-audit-walkthrough.json").then((m) => m.default as BlogArticle),
+    "seo-improvements-before-after": () =>
+      import("@/content/blog/en/seo-improvements-before-after.json").then((m) => m.default as BlogArticle),
+    "indexing-troubleshooting-study": () =>
+      import("@/content/blog/en/indexing-troubleshooting-study.json").then((m) => m.default as BlogArticle),
     "complete-seo-audit-guide": () =>
       import("@/content/blog/en/complete-seo-audit-guide.json").then((m) => m.default as BlogArticle),
     "seo-meta-tags-guide": () =>
@@ -71,6 +81,12 @@ const loaders: Record<Locale, Record<ArticleSlug, Loader>> = {
       import("@/content/blog/en/on-page-seo-checklist.json").then((m) => m.default as BlogArticle),
   },
   ar: {
+    "technical-seo-audit-walkthrough": () =>
+      import("@/content/blog/ar/technical-seo-audit-walkthrough.json").then((m) => m.default as BlogArticle),
+    "seo-improvements-before-after": () =>
+      import("@/content/blog/ar/seo-improvements-before-after.json").then((m) => m.default as BlogArticle),
+    "indexing-troubleshooting-study": () =>
+      import("@/content/blog/ar/indexing-troubleshooting-study.json").then((m) => m.default as BlogArticle),
     "complete-seo-audit-guide": () =>
       import("@/content/blog/ar/complete-seo-audit-guide.json").then((m) => m.default as BlogArticle),
     "seo-meta-tags-guide": () =>
@@ -93,6 +109,12 @@ const loaders: Record<Locale, Record<ArticleSlug, Loader>> = {
       import("@/content/blog/ar/on-page-seo-checklist.json").then((m) => m.default as BlogArticle),
   },
   fr: {
+    "technical-seo-audit-walkthrough": () =>
+      import("@/content/blog/fr/technical-seo-audit-walkthrough.json").then((m) => m.default as BlogArticle),
+    "seo-improvements-before-after": () =>
+      import("@/content/blog/fr/seo-improvements-before-after.json").then((m) => m.default as BlogArticle),
+    "indexing-troubleshooting-study": () =>
+      import("@/content/blog/fr/indexing-troubleshooting-study.json").then((m) => m.default as BlogArticle),
     "complete-seo-audit-guide": () =>
       import("@/content/blog/fr/complete-seo-audit-guide.json").then((m) => m.default as BlogArticle),
     "seo-meta-tags-guide": () =>
@@ -115,6 +137,12 @@ const loaders: Record<Locale, Record<ArticleSlug, Loader>> = {
       import("@/content/blog/fr/on-page-seo-checklist.json").then((m) => m.default as BlogArticle),
   },
   zh: {
+    "technical-seo-audit-walkthrough": () =>
+      import("@/content/blog/zh/technical-seo-audit-walkthrough.json").then((m) => m.default as BlogArticle),
+    "seo-improvements-before-after": () =>
+      import("@/content/blog/zh/seo-improvements-before-after.json").then((m) => m.default as BlogArticle),
+    "indexing-troubleshooting-study": () =>
+      import("@/content/blog/zh/indexing-troubleshooting-study.json").then((m) => m.default as BlogArticle),
     "complete-seo-audit-guide": () =>
       import("@/content/blog/zh/complete-seo-audit-guide.json").then((m) => m.default as BlogArticle),
     "seo-meta-tags-guide": () =>

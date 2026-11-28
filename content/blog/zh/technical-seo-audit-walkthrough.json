@@ -1,0 +1,117 @@
+{
+  "slug": "technical-seo-audit-walkthrough",
+  "title": "用免费工具做一次真实的技术 SEO 审计:方法、证据与修复",
+  "description": "逐步观看一次真实的技术 SEO 审计:在两个线上站点上完成重定向检查、页面内分析与 Core Web Vitals 测量,所有截图均可由你亲自复现。",
+  "category": "技术 SEO",
+  "author": "LifeSeos",
+  "publishedAt": "2026-11-28",
+  "updatedAt": "2026-11-28",
+  "readTime": "阅读 12 分钟",
+  "featuredImage": "/blog/technical-seo-audit-walkthrough/featured.webp",
+  "imageAlt": "LifeSeos SEO 分析器对 lifeseos.com 的报告:得分 100/100,等级 A",
+  "toolName": "SEO 分析器",
+  "toolUrl": "/tools/seo-analyzer",
+  "sections": [
+    {
+      "id": "audit-method",
+      "title": "本次审计涵盖什么,以及如何复现",
+      "paragraphs": [
+        "大多数 SEO 审计教程止步于理论:一张待查清单、几张现成的截图,无法验证任何结论。本文反其道而行。2026 年 11 月 28 日,我们对两个公开可访问的网站做了一次真实的技术审计,并保存了每一项结果,因此你可以重复每一步,将自己的输出与我们的对照。",
+        "两个审计目标是刻意选择的。第一个是 example.com,由 IANA 维护的极简演示页面。它稳定、从不变化,而且——像许多真实的小型企业页面一样——几乎不携带任何 SEO 元数据,这使它成为观察审计工具在信号缺失时如何报告的可靠对象。第二个目标是 lifeseos.com,即你正在阅读的这套生产环境站点:一个真实的 Next.js 应用,包含四种语言、一个博客和一组交互工具。",
+        "下面的每一项检查都使用 LifeSeos 的免费工具,对你的运行方式与我们完全一致。在命令行更精确的地方,我们给出确切的命令。本文中没有任何内容是模拟出来的。"
+      ],
+      "links": [
+        { "label": "打开 SEO 分析器", "href": "/tools/seo-analyzer" },
+        { "label": "检测任意 URL 的 HTTP 状态", "href": "/tools/http-status-checker" }
+      ]
+    },
+    {
+      "id": "audit-step-http",
+      "title": "第 1 步——用 HTTP 状态检测确认唯一规范主机",
+      "paragraphs": [
+        "任何技术审计的第一个问题都极其简单:这个网站有多少个版本返回 HTTP 200?搜索引擎把 https://lifeseos.com 和 https://www.lifeseos.com 视为两个不同的源站。如果两者都返回内容,所有信号——链接、规范化标签、网站地图条目——都可能被拆分到站点的两份副本上。",
+        "我们用 HTTP 状态检测工具检查了裸域名。结果是:所请求的 https://lifeseos.com 只经过一次重定向到达 https://www.lifeseos.com/,后者返回 200 OK。恰好一跳重定向,恰好一个最终地址。这正是你想要的配置:顶级域永久重定向到规范化的 www 主机。",
+        "不使用任何工具也能验证同一件事。命令 curl -sS -o /dev/null -w \"%{http_code} %{redirect_url}\" https://lifeseos.com 会打印出 308 和指向 www 的目标地址。308(或 301)告诉爬虫这次迁移是永久性的,排名信号因此汇聚到目标地址,而不是分摊在两个地址之间。"
+      ],
+      "images": [
+        {
+          "src": "/blog/technical-seo-audit-walkthrough/http-status-redirect.webp",
+          "alt": "HTTP 状态检测结果:https://lifeseos.com 状态码 200 OK,检测到重定向,最终 URL 为 https://www.lifeseos.com/"
+        }
+      ],
+      "tip": "如果你的站点在裸域和 www 主机上都返回 200,请选定其一,并将另一个永久重定向过去。同一页面的两个在线副本会彼此竞争。"
+    },
+    {
+      "id": "audit-step-minimal",
+      "title": "第 2 步——审计一个缺失元数据的页面(example.com)",
+      "paragraphs": [
+        "接下来我们把 SEO 分析器指向 https://example.com。该页面只有一个段落——刻意保持极简——因此报告能干净地呈现常规信号缺失时会发生什么。分析器给出 52/100,等级 D,“需要改进”。",
+        "有两项发现被归类为错误:页面没有 meta description,也没有 H1 标题。两者重要的原因不同。缺少 H1 等于拿掉了页面主题最强的站内声明;缺少 meta description 则等于把搜索摘要的写作权交给 Google,它会用页面里的任意文本拼凑出一段摘要——通常比你自己写的卖点更弱。",
+        "其余七项警告补全了全貌:标题 “Example Domain” 只有 14 个字符(远低于推荐的 30–65),没有规范链接(canonical),五项 Open Graph 属性(og:title、og:description、og:image、og:url、og:type)全部缺失,页面被分享到社交平台时只会显示为一个裸链接。也请注意报告同时显示的内容:仍有四项检查通过,包括 HTTP 200 和 HTTPS。审计并不只是失败清单——知道哪些基础是牢固的,可以避免你去修复并没有坏掉的东西。"
+      ],
+      "images": [
+        {
+          "src": "/blog/technical-seo-audit-walkthrough/analyzer-example-com.webp",
+          "alt": "example.com 的 SEO 分析器报告:52/100,等级 D,错误为缺少 meta description 与 H1,警告为标题长度、canonical 与 Open Graph 缺失"
+        }
+      ]
+    },
+    {
+      "id": "audit-step-production",
+      "title": "第 3 步——审计一个生产环境站点(lifeseos.com)",
+      "paragraphs": [
+        "用同一个分析器检查我们自己的首页,返回 100/100,等级 A:HTTP 200、可索引、标题与 meta description 齐备、仅一个 H1、自引用 canonical、Open Graph 数据完整、六张图片全部带有替代文本。一篇博客文章(/blog/robots-txt-guide)得分 92,只有一条警告——标题 66 个字符,超出推荐区间一个字符——这正是那种可以放心延后处理的边缘发现。",
+        "有一个细节我们想坦白说明,因为这正是诚实的审计应该暴露的东西。在准备本文时,我们注意到分析器把首页的 H1 报告为 “Audit, analyze andimprove your SEO.”——两个单词被粘在了一起。原因出在我们自己的工具上:提取器在跨越 HTML 元素边界拼接文本时没有插入空格,而我们的首屏标题把每个单词放在单独的 <span> 中做动画。页面渲染没有问题;但对它的读取出了问题。我们当天就修复了提取器。每个审计工具都有边界情况——重要的是,当你发现一处,要在页面源码中验证它,然后纠正它。",
+        "这段小插曲说明了一条值得记住的规则:永远不要把单一工具的输出当作绝对真理。当某个发现看起来可疑时,先在 HTML 源码中确认,或用第二种方法交叉验证,然后再动手修改。"
+      ],
+      "images": [
+        {
+          "src": "/blog/technical-seo-audit-walkthrough/analyzer-lifeseos.webp",
+          "alt": "lifeseos.com 的 SEO 分析器报告:100/100,等级 A,四个类别均为 100%"
+        }
+      ]
+    },
+    {
+      "id": "audit-step-performance",
+      "title": "第 4 步——测量性能,并预料到数字会波动",
+      "paragraphs": [
+        "性能环节我们使用页面速度分析器,它以移动端策略对 URL 运行 Google Lighthouse。下面是大多数教程都略过的发现:同一页面相隔几分钟的两次运行,给出了明显不同的数字。第一次得分 82,Largest Contentful Paint 为 3.1 秒;第二次得分 98,LCP 为 2.0 秒,First Contentful Paint 1.7 秒,布局偏移为零,总阻塞时间 60 毫秒。",
+        "两次运行都是真实的。实验室性能测试模拟的是数据中心里一部限速网络下的中端手机,结果取决于当时的服务器响应时间、网络状况和测试设备负载。Google 官方的建议是:把实验室数据当作排错信号,把现场数据(来自真实用户的 Core Web Vitals,可在 PageSpeed Insights 或 Search Console 中查看)当作与排名相关的度量。",
+        "实际结论:绝不要拿单次 Lighthouse 运行结果当作任何结论的证据。把测试跑上两三遍,观察数值区间,只对那些持续超出推荐阈值的指标采取行动——移动端 LCP 的阈值是 2.5 秒。"
+      ],
+      "images": [
+        {
+          "src": "/blog/technical-seo-audit-walkthrough/pagespeed-lifeseos.webp",
+          "alt": "lifeseos.com 的页面速度分析结果:FCP 1.7 秒、LCP 2.0 秒、CLS 0、TBT 60 毫秒、Speed Index 3.3 秒,全部评级为 Good"
+        }
+      ]
+    },
+    {
+      "id": "audit-limits",
+      "title": "自动化审计无法告诉你的事",
+      "paragraphs": [
+        "清单式工具验证的是信号的存在与形态——它无法判断信号的质量。分析器能确认 meta description 存在,却无法判断它是否值得点击;它能统计 alt 属性,却不会阅读它们;它也不会像 Google 渲染器那样执行页面,因此 JavaScript 注入的内容、阻塞渲染的行为以及真实用户的交互延迟,都需要借助其他工具。",
+        "因此,完整的技术审查要把自动化检查与三个手动习惯结合起来:亲自阅读渲染后的 HTML 源码(curl 或 view-source);在响应头与 <head> 中确认可索引性与规范化设置;当站点有足够流量时,把实验室性能数字与现场数据交叉核对。"
+      ],
+      "bullets": [
+        "在采取行动之前,用第二种方法复现每一个发现。",
+        "排列优先级时,把错误(索引阻断、缺少 H1)与装饰性警告分开。",
+        "性能测试要多跑几次;把单次得分当作线索,而不是判决。",
+        "为每次审计保留带日期的记录,让下一次审计能够衡量进展,而不是从零开始。"
+      ]
+    },
+    {
+      "id": "audit-next-steps",
+      "title": "在你自己的站点上跑一遍同样的审计",
+      "paragraphs": [
+        "大约五分钟,你就可以对任何公开页面重复这整套审计:用 HTTP 状态检测确认重定向行为,用 SEO 分析器检查页面内与技术信号,再用页面速度分析器测量速度。如果你希望按照更有条理的结构做更深入的审查——涵盖内容、内部链接与索引——我们的完整 SEO 审计指南会带你走完整张清单。",
+        "本文参考的主要来源:Google 搜索 Essentials(developers.google.com/search/docs/essentials)、web.dev/articles/vitals 上的 Core Web Vitals 阈值,以及 Lighthouse 评分文档(developer.chrome.com/docs/lighthouse)。所有测量均于 2026 年 11 月 28 日使用下方链接的 LifeSeos 工具生产版本完成。"
+      ],
+      "links": [
+        { "label": "运行 SEO 分析器", "href": "/tools/seo-analyzer" },
+        { "label": "测量页面速度", "href": "/tools/page-speed" },
+        { "label": "阅读完整 SEO 审计指南", "href": "/blog/complete-seo-audit-guide" }
+      ]
+    }
+  ]
+}

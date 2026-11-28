@@ -1,0 +1,117 @@
+{
+  "slug": "technical-seo-audit-walkthrough",
+  "title": "Un véritable audit SEO technique avec des outils gratuits : méthode, preuves, correctifs",
+  "description": "Suivez un véritable audit SEO technique étape par étape : vérification des redirections, analyse on-page et Core Web Vitals sur deux sites en production, avec des captures reproductibles.",
+  "category": "SEO technique",
+  "author": "LifeSeos",
+  "publishedAt": "2026-11-28",
+  "updatedAt": "2026-11-28",
+  "readTime": "12 min de lecture",
+  "featuredImage": "/blog/technical-seo-audit-walkthrough/featured.webp",
+  "imageAlt": "Rapport de l'Analyseur SEO LifeSeos pour lifeseos.com affichant un score de 100 sur 100, grade A",
+  "toolName": "Analyseur SEO",
+  "toolUrl": "/tools/seo-analyzer",
+  "sections": [
+    {
+      "id": "audit-method",
+      "title": "Ce que couvre cet audit et comment le reproduire",
+      "paragraphs": [
+        "La plupart des tutoriels d'audit SEO s'arrêtent à la théorie : une liste de points à vérifier, des captures d'écran génériques et aucun moyen de vérifier quoi que ce soit. Cet article prend le chemin inverse. Nous avons mené un véritable audit technique sur deux sites accessibles publiquement le 28 novembre 2026, et nous avons conservé chaque résultat, afin que vous puissiez répéter chaque étape et comparer votre sortie à la nôtre.",
+        "Les deux cibles ont été choisies délibérément. La première est example.com, la page de démonstration minimale maintenue par l'IANA. Elle est stable, ne change jamais et — comme beaucoup de vraies pages de petites entreprises — elle est publiée sans presque aucune métadonnée SEO, ce qui en fait un moyen fiable de voir ce qu'un outil d'audit rapporte lorsque les signaux sont absents. La seconde cible est lifeseos.com, le site de production que vous lisez en ce moment : une véritable application Next.js avec quatre langues, un blog et des outils interactifs.",
+        "Chaque vérification ci-dessous utilise un outil LifeSeos gratuit qui fonctionne pour vous exactement comme il a fonctionné pour nous. Lorsque la ligne de commande est plus précise, nous montrons la commande exacte. Rien dans cet article n'est simulé."
+      ],
+      "links": [
+        { "label": "Ouvrir l'Analyseur SEO", "href": "/tools/seo-analyzer" },
+        { "label": "Vérifier le statut HTTP d'une URL", "href": "/tools/http-status-checker" }
+      ]
+    },
+    {
+      "id": "audit-step-http",
+      "title": "Étape 1 — Confirmer un hôte canonique unique avec le vérificateur de statut HTTP",
+      "paragraphs": [
+        "La première question de tout audit technique est d'une simplicité brutale : combien de versions de ce site répondent avec HTTP 200 ? Les moteurs de recherche traitent https://lifeseos.com et https://www.lifeseos.com comme deux origines distinctes. Si les deux servent du contenu, chaque signal — liens, canoniques, entrées de sitemap — peut se diviser entre deux copies du site.",
+        "Nous avons passé le domaine nu au vérificateur de statut HTTP. Résultat : l'URL demandée https://lifeseos.com a redirigé une seule fois vers https://www.lifeseos.com/, qui a répondu 200 OK. Exactement un saut de redirection, exactement une adresse finale. C'est la configuration souhaitée : le domaine apex redirige en permanence vers l'hôte www canonique.",
+        "Vous pouvez vérifier la même chose sans aucun outil. La commande curl -sS -o /dev/null -w \"%{http_code} %{redirect_url}\" https://lifeseos.com affiche 308 et la destination www. Un code 308 (ou 301) indique aux robots que le déplacement est permanent, de sorte que les signaux de classement se consolident sur la cible au lieu de se partager entre deux adresses."
+      ],
+      "images": [
+        {
+          "src": "/blog/technical-seo-audit-walkthrough/http-status-redirect.webp",
+          "alt": "Résultat du vérificateur de statut HTTP pour https://lifeseos.com : statut 200 OK, redirection détectée, URL finale https://www.lifeseos.com/"
+        }
+      ],
+      "tip": "Si votre site répond 200 à la fois sur l'apex et sur l'hôte www, choisissez-en un et redirigez l'autre en permanence. Deux copies actives de la même page se concurrencent mutuellement."
+    },
+    {
+      "id": "audit-step-minimal",
+      "title": "Étape 2 — Auditer une page sans métadonnées (example.com)",
+      "paragraphs": [
+        "Nous avons ensuite pointé l'Analyseur SEO sur https://example.com. La page se résume à un paragraphe — volontairement minimale — de sorte que le rapport isole ce qui se produit lorsque les signaux habituels sont absents. L'analyseur a renvoyé 52 sur 100, grade D, « À améliorer ».",
+        "Deux constats ont été classés comme erreurs : la page n'a ni méta-description ni titre H1. Chacun compte pour une raison différente. L'absence de H1 retire la déclaration on-page la plus forte sur le sujet de la page. L'absence de méta-description confie la rédaction de l'extrait de recherche à Google, qui l'assemblera à partir d'un texte arbitraire de la page — généralement un argument moins convaincant que celui que vous auriez écrit vous-même.",
+        "Sept avertissements complètent le tableau : le titre « Example Domain » ne compte que 14 caractères (bien en deçà des 30 à 65 recommandés), il n'y a pas d'URL canonique, et les cinq propriétés Open Graph (og:title, og:description, og:image, og:url, og:type) sont absentes, si bien que la page s'affiche comme un lien nu lorsqu'elle est partagée sur les réseaux sociaux. Notez ce que le rapport montre aussi : quatre vérifications réussissent, dont HTTP 200 et HTTPS. Un audit n'est pas seulement une liste d'échecs — savoir quelles fondations sont solides vous évite de réparer ce qui n'est pas cassé."
+      ],
+      "images": [
+        {
+          "src": "/blog/technical-seo-audit-walkthrough/analyzer-example-com.webp",
+          "alt": "Rapport de l'Analyseur SEO pour example.com : score 52 sur 100, grade D, erreurs pour la méta-description et le H1 manquants, avertissements pour la longueur du titre, la canonique et Open Graph"
+        }
+      ]
+    },
+    {
+      "id": "audit-step-production",
+      "title": "Étape 3 — Auditer un site en production (lifeseos.com)",
+      "paragraphs": [
+        "Le même analyseur appliqué à notre propre page d'accueil a renvoyé 100 sur 100, grade A : HTTP 200, indexable, titre et méta-description présents, un seul H1, canonique auto-référencée, données Open Graph complètes et texte alternatif sur les six images. Un article de blog (/blog/robots-txt-guide) a obtenu 92 avec un seul avertissement — le titre compte 66 caractères, un de plus que la plage recommandée — exactement le genre de constat marginal que vous pouvez déprioriser sans risque.",
+        "Nous tenons à être transparents sur un détail, parce que c'est le genre de chose qu'un audit honnête doit révéler. En préparant cet article, nous avons remarqué que l'analyseur rapportait le H1 de notre page d'accueil sous la forme « Audit, analyze andimprove your SEO. » — deux mots fusionnés. La cause était dans notre propre outil : l'extracteur concaténait le texte entre éléments HTML voisins sans insérer d'espace, et notre titre principal anime chaque mot dans son propre <span>. La page affichée était correcte ; sa lecture ne l'était pas. Nous avons corrigé l'extracteur le jour même. Tout outil d'audit a des cas limites — l'essentiel est, quand vous en trouvez un, de le vérifier dans le source de la page puis de le corriger.",
+        "Cet épisode illustre une règle qu'il vaut la peine de garder : ne traitez jamais la sortie d'un seul outil comme une vérité absolue. Lorsqu'un résultat semble étrange, confirmez-le dans le code HTML source ou par une seconde méthode avant de changer quoi que ce soit."
+      ],
+      "images": [
+        {
+          "src": "/blog/technical-seo-audit-walkthrough/analyzer-lifeseos.webp",
+          "alt": "Rapport de l'Analyseur SEO pour lifeseos.com : score 100 sur 100, grade A, les quatre catégories à 100 %"
+        }
+      ]
+    },
+    {
+      "id": "audit-step-performance",
+      "title": "Étape 4 — Mesurer la performance, et s'attendre à ce que les chiffres bougent",
+      "paragraphs": [
+        "Pour le volet performance, nous avons utilisé l'Analyseur de vitesse de page, qui exécute Google Lighthouse sur l'URL avec une stratégie mobile. Voici le constat que la plupart des tutoriels passent sous silence : deux exécutions de la même page, à quelques minutes d'intervalle, ont produit des chiffres sensiblement différents. La première a obtenu 82 avec un Largest Contentful Paint de 3,1 secondes ; la seconde a obtenu 98 avec un LCP de 2,0 secondes, un First Contentful Paint de 1,7 seconde, zéro décalage de mise en page et 60 ms de temps de blocage total.",
+        "Les deux exécutions sont réelles. Les tests de performance en laboratoire simulent un téléphone milieu de gamme sur une connexion limitée depuis un centre de données, et le résultat dépend du temps de réponse du serveur à cet instant, des conditions réseau et de la charge de la machine de test. Google lui-même recommande de traiter les données de laboratoire comme un signal de débogage, et les données de terrain (les Core Web Vitals issus d'utilisateurs réels, visibles dans PageSpeed Insights ou la Search Console) comme la mesure pertinente pour le classement.",
+        "La leçon pratique : ne citez jamais une seule exécution de Lighthouse comme preuve de quoi que ce soit. Lancez le test deux ou trois fois, regardez l'intervalle, et n'agissez que sur des valeurs qui restent durablement hors des seuils recommandés — pour le LCP, ce seuil est de 2,5 secondes sur mobile."
+      ],
+      "images": [
+        {
+          "src": "/blog/technical-seo-audit-walkthrough/pagespeed-lifeseos.webp",
+          "alt": "Résultats de l'Analyseur de vitesse de page pour lifeseos.com : FCP 1,7 s, LCP 2,0 s, CLS 0, TBT 60 ms, Speed Index 3,3 s, tous jugés Good"
+        }
+      ]
+    },
+    {
+      "id": "audit-limits",
+      "title": "Ce qu'un audit automatisé ne peut pas vous dire",
+      "paragraphs": [
+        "Un outil de vérification contrôle la présence et la forme des signaux — il ne juge pas leur qualité. L'analyseur peut confirmer qu'une méta-description existe ; il ne peut pas dire si elle donne envie de cliquer. Il compte les attributs alt ; il ne les lit pas. Il n'exécute pas la page comme le moteur de rendu de Google, donc le contenu injecté en JavaScript, le blocage du rendu et les délais d'interaction réels des utilisateurs exigent d'autres instruments.",
+        "Une revue technique complète associe donc les vérifications automatisées à trois habitudes manuelles : lisez vous-même le HTML rendu (curl ou view-source), confirmez l'indexabilité et la canonisation dans les en-têtes de réponse et le <head>, et recoupez les chiffres de laboratoire avec les données de terrain lorsque le site a assez de trafic pour en fournir."
+      ],
+      "bullets": [
+        "Reproduisez chaque constat par une seconde méthode avant d'agir.",
+        "Séparez les erreurs (blocages d'indexation, H1 manquant) des avertissements cosmétiques avant de prioriser.",
+        "Lancez les tests de performance plus d'une fois ; traitez un score d'une seule exécution comme un indice, pas comme un verdict.",
+        "Conservez un enregistrement daté de chaque audit pour que le suivant mesure le progrès au lieu de repartir de zéro."
+      ]
+    },
+    {
+      "id": "audit-next-steps",
+      "title": "Lancez le même audit sur votre site",
+      "paragraphs": [
+        "Vous pouvez répéter l'intégralité de cet audit sur n'importe quelle page publique en cinq minutes environ : confirmez le comportement de redirection avec le vérificateur de statut HTTP, lancez l'Analyseur SEO pour les signaux on-page et techniques, puis mesurez la vitesse avec l'Analyseur de vitesse de page. Si vous souhaitez une structure guidée pour une revue plus profonde — incluant contenu, liens internes et indexation — notre guide complet d'audit SEO parcourt la checklist entière.",
+        "Sources consultées pour cet article : les consignes essentielles de la recherche Google (developers.google.com/search/docs/essentials), les seuils des Core Web Vitals sur web.dev/articles/vitals, et la documentation de notation Lighthouse (developer.chrome.com/docs/lighthouse). Toutes les mesures ont été relevées le 28 novembre 2026 avec les versions de production des outils LifeSeos liés ci-dessous."
+      ],
+      "links": [
+        { "label": "Lancer l'Analyseur SEO", "href": "/tools/seo-analyzer" },
+        { "label": "Mesurer la vitesse de page", "href": "/tools/page-speed" },
+        { "label": "Lire le guide complet d'audit SEO", "href": "/blog/complete-seo-audit-guide" }
+      ]
+    }
+  ]
+}

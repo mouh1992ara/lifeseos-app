@@ -930,7 +930,10 @@ export default function SEOAnalyzerPage() {
             </span>
 
             <input
-  type="url"
+  /* Not type="url": native URL validation requires a scheme, so a
+     visitor typing "example.com" would be blocked by the browser
+     before our own validation (which adds the scheme) can run. */
+  type="text"
   inputMode="url"
   autoCapitalize="none"
   spellCheck={false}
