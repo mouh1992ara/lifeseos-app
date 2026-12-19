@@ -10,6 +10,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ThemeProvider } from "next-themes";
 
 import AdSense from "@/components/adsense";
+import Monetag from "@/components/monetag";
 import HeaderMetrics from "@/components/header-metrics";
 import LivePresence from "@/components/live-presence";
 import MotionProvider from "@/components/motion-provider";
@@ -204,6 +205,7 @@ export default async function LocaleLayout({
           >
             <MotionProvider />
             <AdSense client="ca-pub-4870397991437721" />
+            <Monetag />
             <SessionPolicy />
             <HeaderMetrics />
 
